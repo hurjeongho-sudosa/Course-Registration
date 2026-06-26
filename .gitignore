@@ -1,0 +1,13 @@
+# OS 관련 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 에디터 및 IDE 설정
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

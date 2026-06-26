@@ -1,0 +1,987 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* 프리미엄 피아노 아카데미 컬러 시스템 */
+  --bg-primary: #080A10;       /* 고급스러운 옵시디언 네이비 블랙 */
+  --bg-secondary: #10141F;     /* 짙은 카본 차콜 패널 배경 */
+  --bg-card: rgba(20, 25, 38, 0.65); /* 반투명 글래스모피즘 카드 배경 */
+  --bg-card-hover: rgba(28, 35, 51, 0.85);
+  
+  --color-gold: #D4AF37;       /* 클래식 샴페인 브라스 골드 */
+  --color-gold-hover: #F3CF65; /* 빛나는 하이라이트 골드 */
+  --color-gold-rgb: 212, 175, 55;
+  --color-gold-dark: #A48021;
+  
+  --color-ivory: #F5F2EB;      /* 우아한 건반 색상 본 화이트 */
+  --color-ivory-muted: #A3AAB8;/* 보조 정보용 회색조 */
+  
+  --color-success: #4EAD61;    /* 신청 완료 상태의 소프트 그린 */
+  --color-danger: #D9534F;     /* 정원 초과/취소용 소프트 레드 */
+  --color-info: #4A90E2;       /* 알림용 블루 */
+  
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --font-family-korean: 'Noto Sans KR', sans-serif;
+  --font-family-english: 'Outfit', sans-serif;
+  
+  --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-gold-glow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+/* 전역 리셋 및 기본 설정 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--color-ivory);
+  font-family: var(--font-family-korean);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(74, 144, 226, 0.03) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* 커스텀 스크롤바 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: var(--border-radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* 프리미엄 컨테이너 레이아웃 */
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 2rem 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-height: 100vh;
+}
+
+/* 헤더 스타일 */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2.5rem;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-premium);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-section svg {
+  fill: var(--color-gold);
+  filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+}
+
+.logo-section h1 {
+  font-family: var(--font-family-english);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, var(--color-ivory) 30%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-section span {
+  font-size: 0.85rem;
+  color: var(--color-ivory-muted);
+  border-left: 1px solid rgba(212, 175, 55, 0.3);
+  padding-left: 0.8rem;
+  margin-left: 0.2rem;
+  font-weight: 300;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--bg-primary);
+  font-family: var(--font-family-english);
+  font-size: 0.9rem;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.user-role {
+  font-size: 0.75rem;
+  color: var(--color-gold);
+}
+
+/* 필터 및 검색 바 섹션 */
+.search-filter-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 300px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 1rem 1.2rem 1rem 3rem;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius-md);
+  color: var(--color-ivory);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.search-box input:focus {
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.search-box svg {
+  position: absolute;
+  left: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  fill: var(--color-ivory-muted);
+  transition: var(--transition-smooth);
+  pointer-events: none;
+}
+
+.search-box input:focus + svg {
+  fill: var(--color-gold);
+}
+
+.filter-group {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.filter-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--border-radius-md);
+  color: var(--color-ivory-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.filter-btn:hover {
+  background: rgba(212, 175, 55, 0.05);
+  color: var(--color-gold);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+  color: var(--bg-primary);
+  border-color: var(--color-gold);
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+/* 리셋 버튼 */
+.reset-db-btn {
+  background: transparent;
+  border: 1px dashed rgba(217, 83, 79, 0.4);
+  color: var(--color-danger);
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-smooth);
+  font-weight: 500;
+}
+
+.reset-db-btn:hover {
+  background: rgba(217, 83, 79, 0.1);
+  border-color: var(--color-danger);
+}
+
+/* 콘텐츠 영역 양분 레이아웃 */
+.content-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* 메인 리스트 카드 섹션 */
+.classes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-ivory);
+}
+
+.section-title span.count-badge {
+  font-family: var(--font-family-english);
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--color-gold);
+  padding: 0.1rem 0.6rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+/* 개별 강의 카드 */
+.class-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-lg);
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-premium);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.class-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.class-card:hover {
+  transform: translateY(-5px);
+  background: var(--bg-card-hover);
+  border-color: rgba(212, 175, 55, 0.25);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.05);
+}
+
+.class-card.enrolled {
+  border-color: rgba(78, 173, 97, 0.3);
+}
+
+.class-card.enrolled::after {
+  background: var(--color-success);
+}
+
+.class-card.closed {
+  opacity: 0.7;
+}
+
+.class-card.closed::after {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 카드 내 헤더 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.difficulty-indicator {
+  display: flex;
+  gap: 2px;
+}
+
+.key-dot {
+  width: 6px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 1px;
+}
+
+.key-dot.filled {
+  background: var(--color-gold);
+}
+
+.level-tag {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.level-tag.basic {
+  background: rgba(74, 144, 226, 0.15);
+  color: #569ff5;
+}
+.level-tag.middle {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--color-gold);
+}
+.level-tag.expert {
+  background: rgba(217, 83, 79, 0.15);
+  color: #ff6461;
+}
+
+/* 카드 타이틀 및 강사 */
+.card-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ivory);
+}
+
+.card-instructor {
+  font-size: 0.85rem;
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.card-description {
+  font-size: 0.85rem;
+  color: var(--color-ivory-muted);
+  min-height: 40px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 카드 시간 & 세부 */
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.8rem 1rem;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-ivory-muted);
+}
+
+.meta-item svg {
+  fill: var(--color-gold);
+  opacity: 0.8;
+}
+
+/* 진척도 / 정원 게이지 (피아노 건반 스타일 모티브) */
+.seat-status-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.seat-status-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-ivory-muted);
+}
+
+.seat-numbers {
+  font-weight: 500;
+}
+
+.seat-numbers .current {
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.seat-progress-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  overflow: hidden;
+  position: relative;
+}
+
+.seat-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-gold-dark) 0%, var(--color-gold) 100%);
+  border-radius: 50px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.class-card.enrolled .seat-progress-fill {
+  background: linear-gradient(90deg, var(--color-success) 0%, #7cd18d 100%);
+}
+
+.class-card.closed .seat-progress-fill {
+  background: #555;
+}
+
+/* 버튼 제어 */
+.action-btn {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: var(--border-radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-register {
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+}
+
+.btn-register:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+  color: var(--bg-primary);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-enrolled {
+  background: rgba(78, 173, 97, 0.15);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+  cursor: default;
+}
+
+.btn-closed {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-ivory-muted);
+  cursor: not-allowed;
+}
+
+/* 빈 상태 표시 */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: var(--bg-card);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.empty-state svg {
+  fill: var(--color-ivory-muted);
+  opacity: 0.4;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--color-ivory);
+}
+
+.empty-state p {
+  font-size: 0.85rem;
+  color: var(--color-ivory-muted);
+  max-width: 300px;
+}
+
+/* 우측 사이드바: 내가 신청한 수강 리스트 현황판 */
+.sidebar-section {
+  position: sticky;
+  top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.enrollment-panel {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: var(--border-radius-lg);
+  padding: 1.8rem;
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+}
+
+/* 수강 현황 요약판 */
+.summary-board {
+  background: rgba(212, 175, 55, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: var(--border-radius-md);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  color: var(--color-ivory-muted);
+}
+
+.summary-value {
+  font-family: var(--font-family-english);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.summary-value .total {
+  color: var(--color-gold);
+}
+
+.summary-value .limit {
+  color: var(--color-ivory-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+/* 게이지 바 */
+.limit-gauge-container {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.limit-gauge-fill {
+  height: 100%;
+  background: var(--color-gold);
+  border-radius: 50px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.limit-gauge-fill.warning {
+  background: var(--color-danger);
+}
+
+/* 신청 내역 카드 리스트 */
+.enrollment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.enrollment-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-md);
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: var(--transition-smooth);
+  animation: slideInUp 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.enrollment-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(212, 175, 55, 0.15);
+}
+
+.enrollment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.enrollment-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.enrollment-instructor {
+  font-size: 0.75rem;
+  color: var(--color-gold);
+}
+
+.enrollment-time {
+  font-size: 0.75rem;
+  color: var(--color-ivory-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.enrollment-time svg {
+  fill: var(--color-ivory-muted);
+  opacity: 0.7;
+}
+
+.btn-cancel {
+  background: rgba(217, 83, 79, 0.1);
+  border: 1px solid rgba(217, 83, 79, 0.3);
+  color: var(--color-danger);
+  padding: 0.4rem;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  width: 100%;
+  text-align: center;
+}
+
+.btn-cancel:hover {
+  background: var(--color-danger);
+  color: white;
+  border-color: var(--color-danger);
+  box-shadow: 0 4px 10px rgba(217, 83, 79, 0.2);
+}
+
+/* 수강 내역이 없을 때 */
+.enrollment-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--color-ivory-muted);
+  font-size: 0.85rem;
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.enrollment-empty svg {
+  fill: var(--color-ivory-muted);
+  opacity: 0.3;
+}
+
+/* 세련된 토스트 알림창 */
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--border-radius-sm);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: var(--color-ivory);
+  padding: 1rem 1.5rem;
+  min-width: 320px;
+  max-width: 450px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: auto;
+  animation: toastIn 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: var(--transition-smooth);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.toast.success {
+  border-left-color: var(--color-success);
+}
+
+.toast.danger {
+  border-left-color: var(--color-danger);
+}
+
+.toast.info {
+  border-left-color: var(--color-info);
+}
+
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast-icon.success svg { fill: var(--color-success); }
+.toast-icon.danger svg { fill: var(--color-danger); }
+.toast-icon.info svg { fill: var(--color-info); }
+
+.toast-content {
+  flex-grow: 1;
+}
+
+.toast-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.1rem;
+}
+
+.toast-message {
+  font-size: 0.8rem;
+  color: var(--color-ivory-muted);
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  fill: var(--color-ivory-muted);
+  opacity: 0.5;
+  transition: var(--transition-smooth);
+  padding: 0.2rem;
+  display: flex;
+  align-items: center;
+}
+
+.toast-close:hover {
+  opacity: 1;
+  fill: var(--color-ivory);
+}
+
+/* 로딩 오버레이 */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(8, 10, 16, 0.7);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.loading-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(212, 175, 55, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--color-gold);
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-size: 1rem;
+  color: var(--color-gold);
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* 푸터 디자인 */
+.main-footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 2rem 0 1rem;
+  font-size: 0.75rem;
+  color: var(--color-ivory-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-footer a {
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.main-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Keyframe 애니메이션 정의 */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toastIn {
+  from {
+    transform: translateX(100%) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 미디어 쿼리 - 차후 반응형 강화용 기초 세팅 포함 */
+@media (max-width: 1024px) {
+  .content-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .sidebar-section {
+    position: static;
+  }
+  
+  .app-container {
+    padding: 1.5rem 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.2rem 1.5rem;
+  }
+  
+  .user-profile {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .search-filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filter-group {
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .filter-btn {
+    white-space: nowrap;
+    padding: 0.6rem 1rem;
+  }
+  
+  .main-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
